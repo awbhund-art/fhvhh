@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Image Host</title>
+  <style>
+    body { font-family: Arial; text-align: center; background: #f4f4f4; padding: 20px; }
+    .container { max-width: 600px; margin: auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 0 15px rgba(0,0,0,0.1); }
+    input, button { padding: 12px; margin: 10px; border-radius: 8px; }
+    button { background: #ff6b00; color: white; border: none; cursor: pointer; font-size: 16px; }
+    #preview { max-width: 100%; margin: 15px 0; border: 2px solid #ddd; border-radius: 10px; }
+    #result { margin-top: 15px; font-size: 18px; word-break: break-all; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📸 My Image Host</h1>
+    
+    <input type="file" id="fileInput" accept="image/*">
+    <br><br>
+    <img id="preview" style="display:none;">
+    <br>
+    <button onclick="uploadImage()">Upload & Generate Link</button>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    const WEBSITE_URL = "https://ballroomfondnessnovelty.com/rt3n5dq7?key=0e5612fb5799030a29df1325d1189b72";  //
+
+    async function uploadImage() {
+      const file = document.getElementById('fileInput').files[0];
+      if (!file) return alert("Image select karo!");
+
+      const formData = new FormData();
+      formData.append('file', file);
+
+      const res = await fetch('/api/upload', {
+        method: 'POST',
+        body: formData
+      });
+
+      const data = await res.json();
+      
+      if (data.url) {
+        document.getElementById('preview').src = data.url;
+        document.getElementById('preview').style.display = 'block';
+
+        document.getElementById('result').innerHTML = `
+          ✅ Link Ready!<br>
+          <a href="${data.url}" target="_blank">${data.url}</a>
+        `;
+      }
+    }
+  </script>
+</body>
+</html>
